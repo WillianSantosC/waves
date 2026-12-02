@@ -1,0 +1,55 @@
+# Adapter: Orca
+
+Orca runs tasks, workers, gates and worktrees natively and shows them in its UI, so the run is visible without extra tooling.
+
+**Orca's guide is the source of truth for commands.** Before the first Orca command in a session, load the version-matched guide and follow it where it differs from this file:
+
+```
+$ORCA_CLI_COMMAND skills get orchestration
+```
+
+Below, `ORCA` means the value of `$ORCA_CLI_COMMAND`. Multiline specs go in a file passed with `--spec-file`; heredocs can hang the shell. Pass `--environment local` on starts and on run/task/worker commands.
+
+## Operations
+
+| Operation | Orca |
+|---|---|
+| Start a run (Standard, Orchestrated) | `ORCA orchestration run-create --objective "<goal>"` |
+| Link the issue to the workspace | `ORCA reference add <issue-url> --worktree current` |
+| Create a task | `ORCA orchestration task-create --task-title "<ID title>" --spec-file <brief> --deps '[<task ids>]'` |
+| Ready tasks | `ORCA orchestration task-list --ready --brief` |
+| Start a worker | `ORCA orchestration worker-start --task <id> --agent claude --model <model> --effort <level> --worktree <placement>` |
+| Plan gate | `ORCA orchestration gate-create --task <first task id> --question "<approve plan?>" --options '["approve","revise"]'` so the UI shows the task blocked; present the plan in chat and end your turn. On approval, `gate-resolve` and continue |
+| Worker asks | worker runs `ask`; you answer with `ORCA orchestration reply --id <message id> --body "<answer>"` |
+| Steer a worker | `ORCA orchestration send --to dispatch:<id> --subject "<topic>" --body-file <file>` |
+| Read worker output | `ORCA orchestration worker-read --dispatch <id>` |
+| Worker done | worker reports with `worker_done`; its report follows `templates/report.md` |
+
+After starting workers, **end your turn**. Orca wakes you when a worker reports, asks or stops. Polling or watch scripts hide the mail Orca would wake you with.
+
+## Placement
+
+- **Standard:** `--worktree new-child --name <issue-key>-<slug>`, one worktree for the implementer.
+- **Orchestrated:** `--worktree new-child --name <issue-key>-<task-id>` per task; disjoint files are already guaranteed by the decomposition. Integration happens on one branch you create from the plan's base.
+- **Simple:** no worker; you work in `current`.
+- Spec check and cheap explorers that only read: `--worktree current`.
+
+## Models
+
+`--model` takes provider ids; `--effort` requires `--model`.
+
+| Role alias | `--model` | `--effort` |
+|---|---|---|
+| haiku | `claude-haiku-5-5` | `low` |
+| sonnet | `claude-sonnet-5-5` | `medium` |
+| opus | `claude-opus-5-5` | `high` (or `xhigh` where SKILL.md §5 says) |
+
+A worker on another agent (`--agent codex`, …) takes that provider's ids; use one only when the operator names it.
+
+## Review
+
+Opening the PR triggers the operator's **PR Reviewer** bot through its webhook. Nothing to start; its findings arrive on the PR and are handled by `playbooks/opening-pr.md` step 6.
+
+## Cleanup
+
+Workers in new worktrees stay open by default. When the PR is open and nobody will use a worker's chat, release it per the guide's teardown section. Leave workspaces the operator is using untouched.

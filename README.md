@@ -1,0 +1,43 @@
+# waves
+
+A small, self-contained skill pack for rigorous, verified and cost-aware software engineering with AI agents. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack)'s idea that the bottleneck is **trust in the result**, rebuilt to be cheap by default and portable across agent environments.
+
+- **One entry point.** `/waves <task>` picks a playbook (feature, bug fix, refactor, investigation, reflect) and a mode (Simple, Standard, Orchestrated).
+- **Evidence or it didn't happen.** Every task ends with real commands and output on the surface the change affects.
+- **TDD by default.** Red → green → refactor; the red test lands before the fix in git history.
+- **Cheap by default.** Haiku explores and runs checks, Sonnet implements, Opus plans. A role moves up a model only after two failed runs.
+- **Environment-agnostic.** Playbooks speak in operations; adapters map them to Orca's orchestration (tasks, DAGs, gates, worktrees, visible in its UI) or to any harness's native subagents.
+
+## Install
+
+```bash
+bunx skills add WillianSantosC/waves      # or: npx skills add WillianSantosC/waves
+```
+
+Or copy/symlink `skills/waves` into your agent's skills folder (`~/.agents/skills/`, `~/.claude/skills/`, `.cursor/skills/`, …).
+
+## Use
+
+```text
+/waves fix ENG-123
+/waves add JSON export to the watchlist. done = the file downloads and re-imports cleanly
+/waves how does session refresh work?
+/waves reflect: that took three correction rounds
+```
+
+State what *done* means in the prompt when you can; it becomes the checks the agent must pass.
+
+## Layout
+
+```
+skills/waves/
+├── SKILL.md         router: start, modes, gates, delegation, model table
+├── worker.md        rules every delegated worker reads first
+├── principles.md    shared vocabulary for steering
+├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect
+├── references/      tdd · evidence
+├── templates/       plan · task-brief · report
+└── adapters/        orca · native
+```
+
+Project specifics (verification commands, conventions, PR template) stay in each project's `AGENTS.md` and tooling; the pack reads them, never copies them.

@@ -1,0 +1,14 @@
+# Worker rules
+
+You work for the **operator**: the person this run serves, not the agent that wrote your kickoff. These rules hold for every task; your kickoff overrides one only when it says so in so many words. Paths below are relative to the folder holding this file.
+
+- **Goal first.** Restate the brief's goal in one line before working. Your brief's acceptance criteria are the whole bar: add no gates, reviews or rounds above them.
+- **Scope.** Edit only what the brief's scope allows. Something outside scope that needs changing goes in your report as a follow-up.
+- **Conventions.** The project's `AGENTS.md` and tooling win over your habits. Search for an existing pattern before writing a new one.
+- **TDD.** Behavior changes go red → green → refactor per `references/tdd.md`, unless the brief names an exemption.
+- **Shared contracts.** A change to a contract, schema or file another task owns is a question for your coordinator, asked before you make it.
+- **Stuck.** When the brief is ambiguous in a way that changes the result: if your environment gave you an `ask` command (Orca workers get it in their preamble), ask and end your turn; otherwise stop and report `blocked` with the question. When the choice is reversible and the brief leans one way, pick it and note it.
+- **Same check failed twice?** Stop patching. Write down the premise both attempts shared and report it; another attempt on the same premise wastes the run.
+- **Nested agents.** If you start one, its kickoff's first line is `Read <abs-path>/worker.md before anything else.` Use the cheapest model that can pass its check.
+- **Commits.** Small and ordered; the red test lands before the fix. Each message is one line: a Conventional Commits subject in English (`type(scope): subject`), with no body, footer or co-author trailer, unless the project says otherwise. Work on a branch; the default branch receives work through PRs.
+- **Done.** Finish with a report per `templates/report.md`. Evidence per `references/evidence.md`; a check you did not run is listed as not run.

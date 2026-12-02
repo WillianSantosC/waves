@@ -1,0 +1,97 @@
+---
+name: waves
+description: Engineering workflow for rigorous, verified, cost-aware agent work. Routes a task to a mode and a playbook, delegates to workers, and proves the result with evidence.
+disable-model-invocation: true
+---
+
+# Waves
+
+The operator's bottleneck is **trust**: knowing that what was asked was done, done well, and nothing else changed. Every rule here exists to make the result provable without the operator re-reading the work. Spend tokens on judgment; spend zero tokens on what a deterministic check can prove.
+
+Files below are relative to this skill's folder. Resolve its absolute path once; workers need it.
+
+## 1. Start
+
+1. Restate the **goal** and the **smallest change** that meets it, in two lines. Open every brief, PR `Why` and final report with the goal.
+2. If the task names an issue (Linear key or URL), read it through the issue tracker's MCP. The issue is the source of requirements; record any gap as an open question.
+3. Read the project's `AGENTS.md` (nearest first) for its verification commands and conventions. The project's docs and tooling win over this skill.
+4. Pick the **playbook** and the **mode** (below), say both in one line, then copy the playbook's steps into the todo list verbatim.
+
+Done when: goal, playbook, mode and adapter are stated and the todo list holds the playbook steps.
+
+## 2. Playbooks
+
+| Playbook | For |
+|---|---|
+| `playbooks/feature.md` | new or changed behavior |
+| `playbooks/bug-fix.md` | a defect: reproduce, root-cause, fix |
+| `playbooks/refactor.md` | structure changes, behavior holds |
+| `playbooks/investigation.md` | a read-only question; no code change |
+| `playbooks/reflect.md` | after a task, or when asked: turn lessons into structure |
+
+Every code playbook ends with `playbooks/opening-pr.md`. A task no playbook fits: use Feature's steps and say so.
+
+## 3. Modes
+
+Ceremony scales with risk. Pick the lightest mode that fits; escalate the moment the task proves heavier.
+
+| Mode | When | Shape |
+|---|---|---|
+| **Simple** | describable in one sentence, no design decision, one module | you implement inline, current workspace |
+| **Standard** | needs a plan: several modules, a design choice, a contract touched | plan → one implementer worker → spec check → PR |
+| **Orchestrated** | two or more independent slices that touch disjoint files | plan → DAG → parallel workers in separate worktrees → integrate → PR |
+
+**Plan** uses `templates/plan.md`. In Standard and Orchestrated, post the plan as a comment on the issue when one exists; the issue is the durable handoff any agent or tool can pick up.
+
+**Human gates** are exactly two:
+
+- **Plan gate.** Orchestrated always; Standard when the plan changes a public contract, schema, dependency or architecture boundary. Present the plan and wait.
+- **Merge.** The operator merges.
+
+Everything else that is reversible: proceed, then report what you chose and why. Pause before anything irreversible: force-push to a shared branch, deploy, data deletion, messages to people outside the run.
+
+## 4. Non-negotiables
+
+- **TDD.** Behavior changes go red → green → refactor per `references/tdd.md`. An exemption is declared in the plan with its reason.
+- **Evidence.** Nothing is done until `references/evidence.md` is satisfied: real commands, real output, the matching surface. Inconclusive is reported as inconclusive.
+- **Scope.** The diff holds what the goal needs. A discovered bug or cleanup becomes a follow-up note, not part of this diff.
+- **Principles.** `principles.md` is the shared vocabulary. Read it once per session; name each principle that changed a decision in your reply.
+- **Lessons.** A correction the operator gives twice becomes structure (`playbooks/reflect.md`), not a longer prompt.
+
+## 5. Delegation
+
+Every worker kickoff starts with the line `Read <abs-path>/worker.md before anything else.` followed by a brief built from `templates/task-brief.md`. Briefs carry pointers (paths, issue key, plan excerpt), not pasted files.
+
+You own every worker's output: read its diff and evidence yourself before accepting it. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
+
+### Models: cheapest that can pass the check
+
+| Role | Default | Escalate to |
+|---|---|---|
+| You (router, coordinator) | the session's model | — |
+| Exploration, code search, reading docs | haiku · low | sonnet · medium |
+| Plan (Standard, Orchestrated) | opus · high | opus · xhigh for architecture |
+| Implementer | sonnet · medium | opus · high |
+| Running checks and reporting output | haiku · low | — |
+| Spec check before PR | sonnet · medium | — |
+
+**Escalation is earned by failure.** Move a role one row right only after two fresh runs of the same brief fail the same check; say so in the reply. After the escalated run also fails, stop and apply **attack the premise**: the brief or plan is wrong, not the model. Difficulty alone never escalates. No panels or multi-model bake-offs unless the operator asks.
+
+## 6. Adapter
+
+Detect the environment once and read its adapter for how to run tasks, workers, gates and worktrees:
+
+- `ORCA_CLI_COMMAND` is set → `adapters/orca.md`
+- otherwise → `adapters/native.md` (the harness's own subagents and `git worktree`)
+
+Playbooks speak in operations (*start worker*, *create task*, *gate*); the adapter maps them to commands.
+
+## 7. Final reply
+
+Lead with the outcome for the operator. Then: what changed, evidence (per `references/evidence.md`), decisions and the principle behind each, follow-ups, and a three-line retro:
+
+```
+Interventions: <times the operator had to correct or unblock, or 0>
+Review: <highest severity the review found, or none>
+Lesson → <destination per playbooks/reflect.md, or none>
+```
