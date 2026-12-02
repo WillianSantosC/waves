@@ -42,7 +42,7 @@ After starting workers, **end your turn**. Orca wakes you when a worker reports,
 |---|---|---|
 | haiku | `claude-haiku-5-5` | `low` |
 | sonnet | `claude-sonnet-5-5` | `medium` |
-| opus | `claude-opus-5-5` | `high` (or `xhigh` where SKILL.md §5 says) |
+| opus | `claude-opus-5-5` | `medium` (`high` where SKILL.md §5 raises it; `xhigh` only on operator request) |
 
 A worker on another agent (`--agent codex`, …) takes that provider's ids; use one only when the operator names it.
 

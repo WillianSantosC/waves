@@ -67,16 +67,16 @@ You own every worker's output: read its diff and evidence yourself before accept
 
 ### Models: cheapest that can pass the check
 
-| Role | Default | Escalate to |
+| Role | Default | Raised to |
 |---|---|---|
 | You (router, coordinator) | the session's model | — |
 | Exploration, code search, reading docs | haiku · low | sonnet · medium |
-| Plan (Standard, Orchestrated) | opus · high | opus · xhigh for architecture |
-| Implementer | sonnet · medium | opus · high |
+| Plan (Standard, Orchestrated) | opus · medium | opus · high when Orchestrated or the plan changes a contract or architecture boundary |
+| Implementer | sonnet · medium | opus · medium, then opus · high |
 | Running checks and reporting output | haiku · low | — |
 | Spec check before PR | sonnet · medium | — |
 
-**Escalation is earned by failure.** Move a role one row right only after two fresh runs of the same brief fail the same check; say so in the reply. After the escalated run also fails, stop and apply **attack the premise**: the brief or plan is wrong, not the model. Difficulty alone never escalates. No panels or multi-model bake-offs unless the operator asks.
+**Escalation is earned by failure.** A worker moves one step up its row only after two fresh runs of the same brief fail the same check; say so in the reply. A stronger model at the same effort comes before more effort on the same model. When the last step also fails, stop and apply **attack the premise**: the brief or plan is wrong, not the model. Difficulty alone never escalates. `xhigh` and `max` run only when the operator asks for them; so do panels and multi-model bake-offs.
 
 ## 6. Adapter
 
