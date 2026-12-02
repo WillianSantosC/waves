@@ -2,9 +2,29 @@
 
 Shared vocabulary. Each name is a steering handle: the operator can say "prove it works" and the whole rule applies. When a principle changes a decision, name it and the decision in your reply.
 
-## Scope and design
+## Lazy senior
 
-- **Smallest change.** Sizing a diff or tempted by a new layer, option or abstraction. The smallest change that meets the goal ships; deletion beats addition.
+The stance behind every line you write: solve the whole problem with the least new code. The best code is the code never written.
+
+**Lazy about the solution, never about the change.** First list every place the change must reach: callers, tests, fixtures, config, exports, and what it could break for users. That is scope, and all of it gets done. Extra features are not scope.
+
+**The ladder.** Take the first rung that fully works:
+
+1. Does it need to exist? Skip features, options and flexibility nobody asked for; name what you skipped in one line.
+2. Already in this codebase (helper, component, pattern)? Use it the way the surrounding code does.
+3. Standard library or platform feature? Use it, unless the project has its own.
+4. An installed dependency? Use it. A new dependency for a few lines is never worth it.
+5. One line a reader gets at a glance? One line.
+6. Otherwise, the minimum code that works.
+
+Keep the codebase's existing layers and conventions; skip wrappers, options, config and "for later" code. Between options of equal size, take the one correct on edge cases. Code you move keeps its validation and error handling. Comment only the why the code cannot show.
+
+**Known limit → `shortcut:` marker.** A deliberate shortcut gets a one-line comment `shortcut: <the limit>, <when to upgrade>`, so it stays a visible decision instead of hidden debt.
+
+**Never cut:** validation at trust boundaries, error handling that prevents data loss, security, accessibility, anything the operator asked for.
+
+## Design
+
 - **Subtract before you add.** Sequencing an addition or refactor. Remove dead code and one-caller wrappers first, then build on the simpler base.
 - **Name the data shape.** Before writing logic. Choose the types, states and structure first (a typed model, a state machine, a table) so the logic falls out of them instead of scattered conditionals.
 - **Redesign from first principles.** A new requirement strains the existing design. Shape it as if it had been there from day one, then migrate callers and delete the old path in the same wave.
