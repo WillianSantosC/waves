@@ -8,6 +8,7 @@ For any harness without an orchestration CLI (Claude Code, Codex, T3, Cursor). U
 |---|---|
 | Start a run | the todo list: one item per plan task, dependencies noted inline (`T3 ← T1`) |
 | Link the issue | issue key in the branch name and PR body |
+| Tracker access | the tracker's MCP; without one, tracker reads and updates are handed to the operator |
 | Create a task | a brief file per task from `templates/task-brief.md`, kept in the session scratch directory |
 | Ready tasks | todo items whose dependencies are done |
 | Start a worker | the harness's subagent tool with the brief as prompt, an explicit model per SKILL.md §5, in the background when the harness supports it |

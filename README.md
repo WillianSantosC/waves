@@ -25,6 +25,7 @@ Or copy/symlink `skills/waves` into your agent's skills folder (`~/.agents/skill
 /waves how does session refresh work?
 /waves reflect: that took three correction rounds
 /waves cleanup
+/waves project https://linear.app/<workspace>/project/<project>   # re-run after each merge to advance the waves
 ```
 
 State what *done* means in the prompt when you can; it becomes the checks the agent must pass.
@@ -36,7 +37,7 @@ skills/waves/
 ├── SKILL.md         router: start, modes, gates, delegation, model table
 ├── worker.md        rules every delegated worker reads first
 ├── principles.md    shared vocabulary for steering
-├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect · cleanup
+├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect · cleanup · project
 ├── references/      tdd · evidence · guardrails
 ├── templates/       plan · task-brief · report · pull-request
 └── adapters/        orca · native
