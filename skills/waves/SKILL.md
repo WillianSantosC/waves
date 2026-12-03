@@ -71,7 +71,7 @@ Ceremony scales with risk. Pick the lightest mode that fits; escalate the moment
 
 Every worker kickoff starts with the line `Read <abs-path>/worker.md before anything else.` followed by a brief built from `templates/task-brief.md`. Briefs inline the spec (it is the contract) and point to code by path.
 
-You own every worker's output. **Accepting a report** takes two things: you read its diff and evidence, and a check-runner worker re-runs the brief's verification commands on the worker's branch and returns the raw output. A report whose evidence the re-run does not reproduce is a failed run. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
+You own every worker's output. **Accepting a report** takes two things: you read its diff and evidence, and a check-runner worker re-runs the brief's verification commands on the worker's branch, with the project's caches bypassed through its own force or no-cache option, and returns the raw output. A report whose evidence the re-run does not reproduce is a failed run. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
 
 ### Models: cheapest that can pass the check
 

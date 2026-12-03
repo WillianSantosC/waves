@@ -6,7 +6,7 @@ A claim of done is a list of checks, each with the command or action, its real o
 
 - **PASS**: ran on the matching surface and showed the expected result.
 - **FAIL**: ran and showed something else. Include the output.
-- **INCONCLUSIVE**: ran, but on the wrong surface, against a proxy, or flaky. Say why.
+- **INCONCLUSIVE**: ran, but on the wrong surface, against a proxy, replayed from a build or test cache, or flaky. Say why.
 - **NOT RUN**: say why. Never omitted.
 
 ## Matching surface
