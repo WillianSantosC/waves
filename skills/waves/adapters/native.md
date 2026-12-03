@@ -21,6 +21,7 @@ For any harness without an orchestration CLI (Claude Code, Codex, T3, Cursor). U
 - **Simple:** current checkout.
 - **Standard:** one branch; a worktree only if the operator's checkout must stay free.
 - **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b <issue-key>-<task-id>` and give the worker that absolute path. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
+- **Check runner:** give it the worker's worktree path (or branch, checked out read-only) so it re-runs against exactly what the worker produced.
 
 ## Models
 

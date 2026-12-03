@@ -33,6 +33,7 @@ After starting workers, **end your turn**. Orca wakes you when a worker reports,
 - **Orchestrated:** `--worktree new-child --name <issue-key>-<task-id>` per task; disjoint files are already guaranteed by the decomposition. Integration happens on one branch you create from the plan's base.
 - **Simple:** no worker; you work in `current`.
 - Spec check and cheap explorers that only read: `--worktree current`.
+- Check runner: the worker's own worktree (`--worktree branch:<worker branch>`), so it re-runs against exactly what the worker produced.
 
 ## Models
 

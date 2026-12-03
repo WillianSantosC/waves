@@ -63,18 +63,19 @@ Everything else that is reversible: proceed, then report what you chose and why.
 
 Every worker kickoff starts with the line `Read <abs-path>/worker.md before anything else.` followed by a brief built from `templates/task-brief.md`. Briefs carry pointers (paths, issue key, plan excerpt), not pasted files.
 
-You own every worker's output: read its diff and evidence yourself before accepting it. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
+You own every worker's output. **Accepting a report** takes two things: you read its diff and evidence, and a check-runner worker re-runs the brief's verification commands on the worker's branch and returns the raw output. A report whose evidence the re-run does not reproduce is a failed run. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
 
 ### Models: cheapest that can pass the check
 
 | Role | Default | Raised to |
 |---|---|---|
-| You (router, coordinator) | the session's model | — |
+| You: router, coordinator and planner | opus · medium | opus · high for the plan when Orchestrated or the plan changes a contract or architecture boundary |
 | Exploration, code search, reading docs | haiku · low | sonnet · medium |
-| Plan (Standard, Orchestrated) | opus · medium | opus · high when Orchestrated or the plan changes a contract or architecture boundary |
 | Implementer | sonnet · medium | opus · medium, then opus · high |
-| Running checks and reporting output | haiku · low | — |
+| Check runner: re-runs gates and verification, reports raw output | haiku · low | — |
 | Spec check before PR | sonnet · medium | — |
+
+**You write the plan**; it is the design, and the design stays with one owner. Run the `/waves` session on opus · medium. When the session runs a weaker model, Standard and Orchestrated delegate drafting the plan to an opus worker with `templates/plan.md` and the explorer's map; you review the draft and own the result.
 
 **Escalation is earned by failure.** A worker moves one step up its row only after two fresh runs of the same brief fail the same check; say so in the reply. A stronger model at the same effort comes before more effort on the same model. When the last step also fails, stop and apply **attack the premise**: the brief or plan is wrong, not the model. Difficulty alone never escalates. `xhigh` and `max` run only when the operator asks for them; so do panels and multi-model bake-offs.
 
