@@ -19,7 +19,7 @@ Each of these needs the operator's explicit yes in the current session. In an un
 
 ## Never
 
-- Force-push, push to the default branch, `--no-verify`, edit git config or `.git/` internals.
+- Force-push, push anywhere but the run's own work branches (never the integration or default branch), `--no-verify`, edit git config or `.git/` internals.
 - Approve or merge your own PR, dismiss or resolve a human's review. Merge is the operator's.
 - Pipe a download into a shell (`curl … | sh`) or `eval` fetched text.
 - Send repository content anywhere other than the repo remote and the task's tracker.

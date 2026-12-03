@@ -38,7 +38,7 @@ skills/waves/
 ├── principles.md    shared vocabulary for steering
 ├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect · cleanup
 ├── references/      tdd · evidence · guardrails
-├── templates/       plan · task-brief · report
+├── templates/       plan · task-brief · report · pull-request
 └── adapters/        orca · native
 ```
 

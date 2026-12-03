@@ -2,6 +2,13 @@
 
 **Goal:** <one sentence: the outcome, not the implementation>
 **Mode:** Standard | Orchestrated · **Playbook:** <name>
+**Branch:** <work branch> from `origin/<integration branch>`
+
+## Problem
+<what is wrong or missing, and why it matters now>
+
+## Scope
+<in: what this change does> · <out: what it explicitly leaves alone>
 
 ## Context
 <what exists today and where (paths); similar code to reuse; constraints from docs/ADRs>
@@ -18,10 +25,13 @@
 2.
 
 ## Test strategy
-<per criterion: layer and test location; TDD exemptions with reason>
+<per criterion: layer, test location and scenarios (happy path, failure, edge cases); TDD exemptions with reason>
 
 ## Risks
 <security, performance, compatibility, migration; what would make this plan wrong>
+
+## Rollout and observability
+<only when risky: feature flag or kill switch defaulting off, rollback path, the events or metrics that show it works; i18n, privacy (LGPD) and data requirements when they apply; none → write "none">
 
 ## Tasks
 <Standard: one line. Orchestrated: one row per task>

@@ -29,9 +29,15 @@ After starting workers, **end your turn**. Orca wakes you when a worker reports,
 
 ## Placement
 
-- **Standard:** `--worktree new-child --name <issue-key>-<slug>`, one worktree for the implementer.
-- **Orchestrated:** `--worktree new-child --name <issue-key>-<task-id>` per task; disjoint files are already guaranteed by the decomposition. Integration happens on one branch you create from the plan's base.
-- **Simple:** no worker; you work in `current`.
+Every work branch starts from a fresh integration branch (SKILL.md §1): `git fetch origin <integration>` first.
+
+- **Implementer worktree** (Standard: one; Orchestrated: one per task). Create it with Orca so the branch follows the project's naming, then start the worker inside it:
+  ```
+  ORCA worktree create --name <slug> --branch "<branch name>" --base-branch origin/<integration> --parent-worktree current --linear-issue <issue url> --json
+  ORCA orchestration worker-start --task <id> --worktree "branch:<branch name>" --agent claude --model <model> --effort <level>
+  ```
+  Orchestrated task branches append the task id to the PR branch's name (`feat(PER-42)/watchlist-export-t2`); integration merges them onto the PR branch, created the same way.
+- **Simple:** no worker. In `current`, create the work branch from `origin/<integration>` before the first edit, and link the issue with `ORCA reference add`.
 - Spec check and cheap explorers that only read: `--worktree current`.
 - Check runner: the worker's own worktree (`--worktree branch:<worker branch>`), so it re-runs against exactly what the worker produced.
 
@@ -49,7 +55,7 @@ A worker on another agent (`--agent codex`, …) takes that provider's ids; use 
 
 ## Review
 
-Opening the PR triggers the operator's **PR Reviewer** bot through its webhook. Nothing to start; its findings arrive on the PR and are handled by `playbooks/opening-pr.md` step 6.
+Opening the PR triggers the operator's **PR Reviewer** bot through its webhook. Nothing to start; its findings arrive on the PR and are handled by `playbooks/opening-pr.md` step 7.
 
 ## Cleanup
 
@@ -59,6 +65,6 @@ Operations for `playbooks/cleanup.md`; the guide's teardown reference wins where
 |---|---|
 | Release a finished worker | `ORCA orchestration worker-release --dispatch <id>`; workers in new worktrees stay open by default until released |
 | List worktrees | `ORCA worktree list --json` and `ORCA worktree ps` (which ones still have live workers) |
-| Remove a worktree | `ORCA worktree rm --worktree <selector>`: keeps the branch; add `--delete-branch` only for a branch merged into the base, which Orca deletes only when it can prove the merge. `--force` needs the operator's yes for that row |
+| Remove a worktree | `ORCA worktree rm --worktree <selector>`: keeps the branch; add `--delete-branch` only for a branch merged into the integration branch, which Orca deletes only when it can prove the merge. `--force` needs the operator's yes for that row |
 
 Remove Orca worktrees through Orca, so it stops their sessions and its UI stays in sync. Leave workspaces the operator is using untouched.

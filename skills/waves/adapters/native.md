@@ -18,16 +18,18 @@ For any harness without an orchestration CLI (Claude Code, Codex, T3, Cursor). U
 
 ## Placement
 
-- **Simple:** current checkout.
-- **Standard:** one branch; a worktree only if the operator's checkout must stay free.
-- **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b <issue-key>-<task-id>` and give the worker that absolute path. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
+Every work branch starts from a fresh integration branch (SKILL.md §1): `git fetch origin <integration>`, then branch from `origin/<integration>` with the name SKILL.md §1 resolved.
+
+- **Simple:** current checkout, on its new work branch.
+- **Standard:** one work branch; a worktree only if the operator's checkout must stay free.
+- **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b "<PR branch>-<task-id>" origin/<integration>` and give the worker that absolute path. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
 - **Check runner:** give it the worker's worktree path (or branch, checked out read-only) so it re-runs against exactly what the worker produced.
 
 ## Cleanup
 
 Operations for `playbooks/cleanup.md`:
 
-- **List:** `git worktree list --porcelain`; merged branches with `git branch --merged <base>`; size with `du -sh <path>`.
+- **List:** `git worktree list --porcelain`; merged branches with `git branch --merged origin/<integration>`; size with `du -sh <path>`.
 - **Remove:** `git worktree remove <path>` (it refuses a dirty tree; `--force` needs the operator's yes for that row), then `git worktree prune`. Branches stay; delete one only when merged and approved.
 - **Processes:** stop the ones in the resource record by PID or their own stop command (`docker compose down` for containers the run started).
 
