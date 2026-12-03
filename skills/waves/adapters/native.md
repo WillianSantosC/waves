@@ -23,6 +23,14 @@ For any harness without an orchestration CLI (Claude Code, Codex, T3, Cursor). U
 - **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b <issue-key>-<task-id>` and give the worker that absolute path. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
 - **Check runner:** give it the worker's worktree path (or branch, checked out read-only) so it re-runs against exactly what the worker produced.
 
+## Cleanup
+
+Operations for `playbooks/cleanup.md`:
+
+- **List:** `git worktree list --porcelain`; merged branches with `git branch --merged <base>`; size with `du -sh <path>`.
+- **Remove:** `git worktree remove <path>` (it refuses a dirty tree; `--force` needs the operator's yes for that row), then `git worktree prune`. Branches stay; delete one only when merged and approved.
+- **Processes:** stop the ones in the resource record by PID or their own stop command (`docker compose down` for containers the run started).
+
 ## Models
 
 Pass the role alias (`haiku`, `sonnet`, `opus`) as the subagent model. When the harness cannot set effort, the model alone decides; when it cannot set a model at all, say so once and continue.

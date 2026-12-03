@@ -12,4 +12,5 @@ You work for the **operator**: the person this run serves, not the agent that wr
 - **Same check failed twice?** Stop patching. Write down the premise both attempts shared and report it; another attempt on the same premise wastes the run.
 - **Nested agents.** If you start one, its kickoff's first line is `Read <abs-path>/worker.md before anything else.` Use the cheapest model that can pass its check.
 - **Commits.** Small and ordered; the red test lands before the fix. Each message is one line: a Conventional Commits subject in English (`type(scope): subject`), with no body, footer or co-author trailer, unless the project says otherwise. Work on a branch; the default branch receives work through PRs.
+- **Clean up.** Stop every process you started (dev servers, watchers, containers) before reporting; list any you must leave running, with why.
 - **Done.** Finish with a report per `templates/report.md`. Evidence per `references/evidence.md`; a check you did not run is listed as not run.

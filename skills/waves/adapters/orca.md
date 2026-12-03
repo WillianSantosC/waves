@@ -53,4 +53,12 @@ Opening the PR triggers the operator's **PR Reviewer** bot through its webhook. 
 
 ## Cleanup
 
-Workers in new worktrees stay open by default. When the PR is open and nobody will use a worker's chat, release it per the guide's teardown section. Leave workspaces the operator is using untouched.
+Operations for `playbooks/cleanup.md`; the guide's teardown reference wins where it differs.
+
+| Operation | Orca |
+|---|---|
+| Release a finished worker | `ORCA orchestration worker-release --dispatch <id>`; workers in new worktrees stay open by default until released |
+| List worktrees | `ORCA worktree list --json` and `ORCA worktree ps` (which ones still have live workers) |
+| Remove a worktree | `ORCA worktree rm --worktree <selector>`: keeps the branch; add `--delete-branch` only for a branch merged into the base, which Orca deletes only when it can prove the merge. `--force` needs the operator's yes for that row |
+
+Remove Orca worktrees through Orca, so it stops their sessions and its UI stays in sync. Leave workspaces the operator is using untouched.

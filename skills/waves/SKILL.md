@@ -28,6 +28,7 @@ Done when: goal, playbook, mode and adapter are stated and the todo list holds t
 | `playbooks/refactor.md` | structure changes, behavior holds |
 | `playbooks/investigation.md` | a read-only question; no code change |
 | `playbooks/reflect.md` | after a task, or when asked: turn lessons into structure |
+| `playbooks/cleanup.md` | `/waves cleanup`: reclaim disk and memory from old worktrees, builds and processes |
 
 Every code playbook ends with `playbooks/opening-pr.md`. A task no playbook fits: use Feature's steps and say so.
 
@@ -61,6 +62,8 @@ Everything else that is reversible: proceed, then report what you chose and why.
 
 ## 5. Delegation
 
+**Resource record.** Every worktree, branch, long-running process and container the run creates (yours or a worker's) goes into the todo list as it appears; run-scope cleanup works from that record.
+
 Every worker kickoff starts with the line `Read <abs-path>/worker.md before anything else.` followed by a brief built from `templates/task-brief.md`. Briefs carry pointers (paths, issue key, plan excerpt), not pasted files.
 
 You own every worker's output. **Accepting a report** takes two things: you read its diff and evidence, and a check-runner worker re-runs the brief's verification commands on the worker's branch and returns the raw output. A report whose evidence the re-run does not reproduce is a failed run. A fix round goes to a fresh worker with the original brief plus the failed evidence; resume an old worker only when its checkout or running process is costly to move.
@@ -90,7 +93,7 @@ Playbooks speak in operations (*start worker*, *create task*, *gate*); the adapt
 
 ## 7. Final reply
 
-Lead with the outcome for the operator. Then: what changed, evidence (per `references/evidence.md`), decisions and the principle behind each, what you deliberately skipped and any risk the operator must know, follow-ups, and a three-line retro:
+Run the run-scope part of `playbooks/cleanup.md` first, whether the task finished, blocked or was abandoned. Lead with the outcome for the operator. Then: what changed, evidence (per `references/evidence.md`), decisions and the principle behind each, what you deliberately skipped and any risk the operator must know, follow-ups, and a three-line retro:
 
 ```
 Interventions: <times the operator had to correct or unblock, or 0>

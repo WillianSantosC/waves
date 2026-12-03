@@ -24,6 +24,7 @@ Or copy/symlink `skills/waves` into your agent's skills folder (`~/.agents/skill
 /waves add JSON export to the watchlist. done = the file downloads and re-imports cleanly
 /waves how does session refresh work?
 /waves reflect: that took three correction rounds
+/waves cleanup
 ```
 
 State what *done* means in the prompt when you can; it becomes the checks the agent must pass.
@@ -35,7 +36,7 @@ skills/waves/
 ├── SKILL.md         router: start, modes, gates, delegation, model table
 ├── worker.md        rules every delegated worker reads first
 ├── principles.md    shared vocabulary for steering
-├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect
+├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect · cleanup
 ├── references/      tdd · evidence · guardrails
 ├── templates/       plan · task-brief · report
 └── adapters/        orca · native
