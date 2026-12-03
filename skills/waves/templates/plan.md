@@ -17,7 +17,13 @@
 <the chosen design, starting from the data shape; one rejected alternative and why, only if a reviewer would ask>
 
 ## Affected
-<modules and files; contracts, schemas or public interfaces touched (each is a plan gate trigger)>
+<modules and files; public interfaces or schemas changed (each is a plan gate trigger)>
+
+## Contracts
+<one entry per seam between parts of the change: who produces, who consumes, the exact shape (request, response, errors, status codes), where it lives as code, and the fixture both sides test against; none → write "none">
+
+| Seam | Producer → consumer | Shape lives in | Fixture / contract test |
+|---|---|---|---|
 
 ## Acceptance criteria
 <numbered, each observable and testable; each becomes a red test or a named check>

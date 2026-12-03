@@ -36,7 +36,7 @@ Every work branch starts from a fresh integration branch (SKILL.md §1): `git fe
   ORCA worktree create --name <slug> --branch "<branch name>" --base-branch origin/<integration> --parent-worktree current --linear-issue <issue url> --json
   ORCA orchestration worker-start --task <id> --worktree "branch:<branch name>" --agent claude --model <model> --effort <level>
   ```
-  Orchestrated task branches append the task id to the PR branch's name (`feat(PER-42)/watchlist-export-t2`); integration merges them onto the PR branch, created the same way.
+  Orchestrated: create the PR branch the same way first and commit the contract task (T0) on it. Task branches append the task id to its name (`feat(PER-42)/watchlist-export-t2`) and use `--base-branch "<PR branch>"`, so every task starts from the committed contracts; integration merges them back onto the PR branch.
 - **Simple:** no worker. In `current`, create the work branch from `origin/<integration>` before the first edit, and link the issue with `ORCA reference add`.
 - Spec check and cheap explorers that only read: `--worktree current`.
 - Check runner: the worker's own worktree (`--worktree branch:<worker branch>`), so it re-runs against exactly what the worker produced.

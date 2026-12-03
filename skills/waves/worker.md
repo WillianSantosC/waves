@@ -7,7 +7,7 @@ You work for the **operator**: the person this run serves, not the agent that wr
 - **Scope.** Edit only what the brief's scope allows. Something outside scope that needs changing goes in your report as a follow-up.
 - **Lazy senior.** Before writing code, climb the ladder in `principles.md` (Lazy senior section): reuse what the codebase, the standard library and installed packages already give you; write the least new code that fully solves the task. The project's `AGENTS.md` and tooling win over your habits.
 - **TDD.** Behavior changes go red → green → refactor per `references/tdd.md`, unless the brief names an exemption.
-- **Shared contracts.** A change to a contract, schema or file another task owns is a question for your coordinator, asked before you make it.
+- **Contracts are frozen.** Build exactly to the contracts your brief names, and test your side against their fixture. A contract that cannot work as written, or any change to a schema or file another task owns, is a question for your coordinator, asked before you change it; the coordinator updates the contract and re-briefs every task on that seam.
 - **Stuck.** When the brief is ambiguous in a way that changes the result: if your environment gave you an `ask` command (Orca workers get it in their preamble), ask and end your turn; otherwise stop and report `blocked` with the question. When the choice is reversible and the brief leans one way, pick it and note it.
 - **Same check failed twice?** Stop patching. Write down the premise both attempts shared and report it; another attempt on the same premise wastes the run.
 - **Nested agents.** If you start one, its kickoff's first line is `Read <abs-path>/worker.md before anything else.` Use the cheapest model that can pass its check.

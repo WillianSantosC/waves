@@ -22,7 +22,7 @@ Every work branch starts from a fresh integration branch (SKILL.md §1): `git fe
 
 - **Simple:** current checkout, on its new work branch.
 - **Standard:** one work branch; a worktree only if the operator's checkout must stay free.
-- **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b "<PR branch>-<task-id>" origin/<integration>` and give the worker that absolute path. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
+- **Orchestrated:** a worktree per parallel task. Use the harness's isolation option when it has one; otherwise `git worktree add ../<repo>-<task-id> -b "<PR branch>-<task-id>" "<PR branch>"` and give the worker that absolute path. The PR branch is created from `origin/<integration>` first and holds the committed contract task (T0), so every task starts from the contracts. Install dependencies per the project's setup before starting it. Remove worktrees with `git worktree remove` after integration.
 - **Check runner:** give it the worker's worktree path (or branch, checked out read-only) so it re-runs against exactly what the worker produced.
 
 ## Cleanup
