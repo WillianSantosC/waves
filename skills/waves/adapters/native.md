@@ -40,4 +40,4 @@ Pass the role alias (`haiku`, `sonnet`, `opus`) as the subagent model. When the 
 
 ## Review
 
-Without the Orca bot, the PR is reviewed by the operator's configured reviewer (a GitHub app, CI, or a human). If none exists, run the spec check (`playbooks/feature.md` step 9) and say in the PR that no independent review ran.
+Without a review bot wired to PR webhooks, the PR is reviewed by the operator's configured reviewer (a GitHub app, CI, or a human). If none exists, run the spec check (`playbooks/feature.md` step 9) and say in the PR that no independent review ran.

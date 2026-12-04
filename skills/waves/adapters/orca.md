@@ -58,7 +58,7 @@ Every work branch starts from a fresh integration branch (SKILL.md §1): `git fe
 
 ## Models
 
-`--model` takes provider ids; `--effort` requires `--model`.
+`--model` takes provider ids; `--effort` requires `--model`. Ids below are the newest of each family when written; when Orca rejects one, take the current id from its guide and update this table in the same change.
 
 | Role alias | `--model` | `--effort` |
 |---|---|---|
@@ -70,7 +70,7 @@ A worker on another agent (`--agent codex`, …) takes that provider's ids; use 
 
 ## Review
 
-Opening the PR triggers the operator's **PR Reviewer** bot through its webhook. Nothing to start; its findings arrive on the PR and are handled by `playbooks/opening-pr.md` step 7.
+A review bot the operator wired to PR webhooks starts on its own when the PR opens; nothing to start. Its findings arrive on the PR and are handled by `playbooks/opening-pr.md` step 7. No bot configured → as in `adapters/native.md` Review.
 
 ## Cleanup
 
