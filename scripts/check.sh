@@ -22,5 +22,12 @@ for n in $(grep -ohE 'SKILL\.md §[0-9]+' -r --include='*.md' . | grep -oE '[0-9
   grep -qE "^## $n\. " SKILL.md || { echo "FAIL: SKILL.md §$n does not exist"; fail=1; }
 done
 
-(( fail == 0 )) && echo "PASS: limits and pointers"
+# The PR validator accepts a filled body and rejects a broken one.
+fx=../../scripts/fixtures
+node scripts/validate-pr.mjs --file "$fx/pr-valid.md" --title "chore: release 0.2.0" >/dev/null \
+  || { echo "FAIL validate-pr rejects pr-valid.md"; fail=1; }
+node scripts/validate-pr.mjs --file "$fx/pr-invalid.md" >/dev/null \
+  && { echo "FAIL validate-pr accepts pr-invalid.md"; fail=1; }
+
+(( fail == 0 )) && echo "PASS: limits, pointers and PR validator"
 exit $fail
