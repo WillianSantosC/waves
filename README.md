@@ -49,6 +49,7 @@ skills/waves/
 ├── playbooks/       feature · bug-fix · refactor · investigation · opening-pr · reflect · cleanup · project
 ├── references/      tdd · evidence · guardrails
 ├── templates/       plan · task-brief · report · pull-request
+├── scripts/         validate-pr.mjs: checks a PR body against the template (node or bun)
 └── adapters/        orca · native
 ```
 
