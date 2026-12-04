@@ -2,7 +2,7 @@
 
 A small, self-contained skill pack for rigorous, verified and cost-aware software engineering with AI agents. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack)'s idea that the bottleneck is **trust in the result**, rebuilt to be cheap by default and portable across agent environments.
 
-- **One entry point.** `/waves <task>` picks a playbook (feature, bug fix, refactor, investigation, reflect) and a mode (Simple, Standard, Orchestrated).
+- **One entry point.** `/waves <task>` picks a playbook (feature, bug fix, refactor, investigation, reflect, cleanup, project) and a mode (Simple, Standard, Orchestrated).
 - **Lazy senior.** The least new code that fully solves the task: reuse before writing, skip what nobody asked for, mark known limits with `shortcut:`.
 - **Evidence or it didn't happen.** Every task ends with real commands and output on the surface the change affects.
 - **TDD by default.** Red → green → refactor; the red test lands before the fix in git history.
@@ -16,6 +16,15 @@ bunx skills add WillianSantosC/waves      # or: npx skills add WillianSantosC/wa
 ```
 
 Or copy/symlink `skills/waves` into your agent's skills folder (`~/.agents/skills/`, `~/.claude/skills/`, `.cursor/skills/`, …).
+
+To pin a release instead of the latest commit, clone its tag and symlink from there:
+
+```bash
+git clone --branch v0.1.0 https://github.com/WillianSantosC/waves ~/.waves
+ln -s ~/.waves/skills/waves ~/.claude/skills/waves
+```
+
+Releases and what changed in each: [CHANGELOG.md](CHANGELOG.md).
 
 ## Use
 

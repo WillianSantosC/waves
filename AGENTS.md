@@ -6,4 +6,5 @@ This repo is a skill pack, not software. Everything lives in `skills/waves/`; th
 - Each meaning lives in one file; others point to it. Commands of an external tool live in that tool's own guide, and the adapter points to it.
 - Keep `SKILL.md` under 150 lines and each playbook under 40; disclose detail behind a pointer instead.
 - Write for agents: positive instructions, leading words reused across files (goal, evidence, red, matching surface, brief, report), every step ending in a checkable done-condition.
-- Validate a change by running `/waves` on a real task in a project and comparing against the previous behavior; record the result in the PR.
+- Run `scripts/check.sh` (CI runs it too): it enforces the size limits and that every pointer resolves.
+- Validate a change by running the tasks in `evals/README.md` with `/waves` and comparing against the previous behavior; record the result in the PR and a line in `CHANGELOG.md`.

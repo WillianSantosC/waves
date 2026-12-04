@@ -37,7 +37,7 @@
 <security, performance, compatibility, migration; what would make this plan wrong>
 
 ## Rollout and observability
-<only when risky: feature flag or kill switch defaulting off, rollback path, the events or metrics that show it works; i18n, privacy (LGPD) and data requirements when they apply; none → write "none">
+<only when risky: feature flag or kill switch defaulting off, rollback path, the events or metrics that show it works; i18n, privacy law (LGPD, GDPR, …) and data requirements when they apply; none → write "none">
 
 ## Tasks
 <Standard: one line. Orchestrated: one row per task>
