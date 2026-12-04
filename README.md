@@ -20,11 +20,11 @@ Or copy/symlink `skills/waves` into your agent's skills folder (`~/.agents/skill
 To pin a release instead of the latest commit, clone its tag and symlink from there:
 
 ```bash
-git clone --branch v0.3.0 https://github.com/WillianSantosC/waves ~/.waves
+git clone --branch v0.3.0 https://github.com/WillianSantosC/waves ~/.waves  # x-release-please-version
 ln -s ~/.waves/skills/waves ~/.claude/skills/waves
 ```
 
-Releases and what changed in each: [CHANGELOG.md](CHANGELOG.md).
+Releases and what changed in each: [GitHub Releases](https://github.com/WillianSantosC/waves/releases) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Use
 
