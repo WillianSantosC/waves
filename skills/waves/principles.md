@@ -37,9 +37,9 @@ Keep the codebase's existing layers and conventions; skip wrappers, options, con
 - **Fix root causes.** Debugging. Trace the symptom to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
 - **Attack the premise.** Two fixes failed the same check. Write down the premise they shared and test it directly before a third attempt.
 - **Sequence verifiable units.** Multi-step work. Small units, each ending in a passing check before the next starts; commit order tells that story.
+- **Enforce, don't instruct.** About to write a rule into prose (`AGENTS.md`, a doc, ADR, skill, comment), or the same correction a second time. If a linter, formatter, type, test, script or CI check can enforce it, put it there with an error that names the fix, and write no prose. Prose keeps only judgment calls and facts no tool can check.
 
 ## Delegation
 
 - **Separate before serializing.** Concurrent workers might write the same file, branch or record. Remove the sharing (split the files, own worktrees) before adding coordination.
 - **Guard the context window.** Large reads, logs or searches. Send bulk to a cheap worker and keep its summary; the coordinator's context is for decisions.
-- **Encode lessons in structure.** The same correction a second time. Make it a lint rule, type, test or script; prose is the last resort.
