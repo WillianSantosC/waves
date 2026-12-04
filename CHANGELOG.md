@@ -1,6 +1,14 @@
 # Changelog
 
-Versions follow semver for the pack's behavior: a new gate, rule or playbook is minor; a removed or reversed one is major. To release: on a `release/X.Y.Z` branch, rename `Unreleased` to the new version with its date and open a `chore: release X.Y.Z` PR; after it merges, `git tag -a vX.Y.Z -m "waves X.Y.Z"` on the merge commit and push the tag (`git push origin vX.Y.Z`).
+Written by [release-please](https://github.com/googleapis/release-please) from the Conventional Commits on `main`; entries are not edited by hand. Versions follow semver for the pack's behavior, and the commit type sets the bump:
+
+| Commit | Bump | For |
+|---|---|---|
+| `feat:` | minor | a new gate, rule, playbook or script |
+| `fix:` | patch | a correction that keeps the rules |
+| `feat!:` or a `BREAKING CHANGE:` footer | major | a removed or reversed rule |
+
+To release: merge the open `chore(main): release X.Y.Z` PR. Merging it tags `vX.Y.Z`, publishes the GitHub Release with these notes and updates this file. Config: `release-please-config.json`; current version: `.release-please-manifest.json`.
 
 ## 0.3.0 · 2026-12-04
 
