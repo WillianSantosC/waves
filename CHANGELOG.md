@@ -2,7 +2,7 @@
 
 Versions follow semver for the pack's behavior: a new gate, rule or playbook is minor; a removed or reversed one is major. To release: rename `Unreleased` to the new version with its date, commit, then `git tag -a vX.Y.Z -m "waves X.Y.Z"` on that commit and push the tag (`git push origin vX.Y.Z`).
 
-## Unreleased
+## 0.2.0 · 2026-12-04
 
 - Start gate only for code playbooks, and no question when the project documents the branch.
 - Human gates section lists every stop, not "exactly three".
