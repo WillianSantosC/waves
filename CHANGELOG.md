@@ -1,10 +1,11 @@
 # Changelog
 
-Versions follow semver for the pack's behavior: a new gate, rule or playbook is minor; a removed or reversed one is major. To release: rename `Unreleased` to the new version with its date, commit, then `git tag -a vX.Y.Z -m "waves X.Y.Z"` on that commit and push the tag (`git push origin vX.Y.Z`).
+Versions follow semver for the pack's behavior: a new gate, rule or playbook is minor; a removed or reversed one is major. To release: on a `release/X.Y.Z` branch, rename `Unreleased` to the new version with its date and open a `chore: release X.Y.Z` PR; after it merges, `git tag -a vX.Y.Z -m "waves X.Y.Z"` on the merge commit and push the tag (`git push origin vX.Y.Z`).
 
-## Unreleased
+## 0.3.0 · 2026-12-04
 
 - `scripts/validate-pr.mjs`: PR body check against `templates/pull-request.md` (or a project template), run by `playbooks/opening-pr.md` before opening; template comments state each rule.
+- CI uses `actions/checkout@v7`; release steps go through a release PR.
 
 ## 0.2.0 · 2026-12-04
 
