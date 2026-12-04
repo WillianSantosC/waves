@@ -10,6 +10,14 @@ Written by [release-please](https://github.com/googleapis/release-please) from t
 
 To release: merge the open `chore(main): release X.Y.Z` PR. Merging it tags `vX.Y.Z`, publishes the GitHub Release with these notes and updates this file. Config: `release-please-config.json`; current version: `.release-please-manifest.json`.
 
+## [0.4.0](https://github.com/WillianSantosC/waves/compare/v0.3.0...v0.4.0) (2026-12-04)
+
+
+### Features
+
+* **principles:** enforce rules with checks before writing prose ([d3fdc48](https://github.com/WillianSantosC/waves/commit/d3fdc48d02a6f5317752ba94a25342464fb2a80d))
+* **principles:** enforce rules with checks before writing prose ([fa3dda1](https://github.com/WillianSantosC/waves/commit/fa3dda1444cd8b2eae0a3216e599e5ca761d7c65))
+
 ## 0.3.0 · 2026-12-04
 
 - `scripts/validate-pr.mjs`: PR body check against `templates/pull-request.md` (or a project template), run by `playbooks/opening-pr.md` before opening; template comments state each rule.
